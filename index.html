@@ -780,7 +780,7 @@ section { margin-bottom: 72px; }
     <section id="about">
       <p class="section-label">About</p>
       <div class="about-text">
-        <p>Senior Python engineer, AI-native: builds and runs production LLM systems end to end (backend, data, front end, evals), with a data-platform background and a finance degree. At Morele.net I ran an LLM agent platform that handled <strong>~5,000 customer cases a week</strong> across 300+ bots and resolved <strong>~70% without a person</strong>, next to a hybrid-RAG invoice matcher settling over 90% of lines automatically.</p>
+        <p>Senior Python engineer, AI-native: builds and runs production LLM systems end to end (backend, data, front end, evals), with a data-platform background and a finance degree. At Morele.net I ran an LLM agent platform whose agents filed the manufacturer fault report end to end for <strong>70%+ of ~5,000 customer complaints a week</strong>, inside a fleet of 300+ production bots, next to a hybrid-retrieval invoice matcher settling over 90% of long-tail lines automatically.</p>
         <p>Full-stack: FastAPI and Django backends, React and server-rendered front ends, PostgreSQL, Docker and CI/CD, shipped solo and in a team. Now running data pipelines for a 260M+-bookings-a-year marketplace at Booksy (dbt, Airflow, BigQuery). MSc in investments; earlier at PwC's Financial Crime Unit.</p>
       </div>
     </section>
@@ -798,11 +798,10 @@ section { margin-bottom: 72px; }
           </div>
         </div>
         <ul class="exp-bullets">
-          <li>Build and maintain production data pipelines on GCP (BigQuery + Airflow) as part of the data engineering team, supporting a marketplace with <strong>260M+ annual bookings</strong> across 12+ markets.</li>
-          <li>Designed dbt models for SaaS revenue recognition aligned with <strong>GAAP / ASC 606</strong>, partnering with Finance to turn accounting requirements into tested, version-controlled SQL; outputs feed audit-ready monthly reporting.</li>
-          <li><strong>Drove dbt test coverage from ~22% to ~97%</strong> across the production model catalogue — 10 to 144 models with tests, over 1,500 assertions added.</li>
-          <li>Managed GCP infrastructure as code with Terraform across <strong>3 environments</strong> (dev, prod, sandbox); added CI checks to catch issues before release.</li>
-          <li>Author and maintain shared coding conventions and Claude Code / MCP skills for the team.</li>
+          <li>Run the dbt models on BigQuery and Airflow (Cloud Composer) that replaced the legacy warehouse, for a marketplace with <strong>260M+ bookings a year</strong> in 12+ markets; partitioning, clustering and on-demand CI builds cut BigQuery spend ~5%.</li>
+          <li>Build revenue reporting with the Finance team: accounting rules written as version-controlled SQL that feeds the monthly close.</li>
+          <li><strong>Raised dbt test coverage from ~22% to ~97%</strong> (10 to 144 tested models, 1,500+ tests) by setting the team's testing conventions and CI checks before every release across 3 Terraform-managed environments (dev, prod, sandbox).</li>
+          <li>Maintain the team's Claude Code skills and MCP setup and run internal workshops on AI-assisted development (~8 engineers).</li>
         </ul>
       </div>
 
@@ -811,16 +810,17 @@ section { margin-bottom: 72px; }
           <p class="exp-dates">Oct 2023 — Dec 2025</p>
           <h2 class="exp-role">Software Engineer (Python / AI) <span class="company">· Morele.net</span></h2>
           <div class="exp-tags">
-            <span class="tag">Python</span><span class="tag">OpenAI API</span><span class="tag">Claude API</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Qdrant</span><span class="tag">PostgreSQL</span><span class="tag">Jenkins</span><span class="tag">GitLab CI</span><span class="tag">OCR</span>
+            <span class="tag">Python</span><span class="tag">OpenAI API</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Qdrant</span><span class="tag">PostgreSQL</span><span class="tag">Jenkins</span><span class="tag">GitLab CI</span><span class="tag">OCR</span>
           </div>
         </div>
         <ul class="exp-bullets">
-          <li>Built LLM agents (OpenAI) automating business and customer-service workflows — <strong>resolved 70%+ of ~5,000 weekly complaints</strong> by filing the fault report into the manufacturer's system end-to-end, cutting operational cost ~20%; separate automation covered status monitoring and refunds.</li>
+          <li>Built LLM agents (OpenAI API) for customer-service workflows that <strong>filed the manufacturer fault report end to end for 70%+ of ~5,000 weekly complaints</strong>; a separate automation covered status monitoring and refunds.</li>
+          <li>Scoped which processes to automate with the business directors who owned them, chose the architecture for each, built them on shared internal libraries, and reviewed code and onboarded juniors in a team of 4–5 developers.</li>
           <li>Wrote the agents against a <strong>provider-agnostic LLM interface</strong>, so models and vendors could be swapped without touching workflow code.</li>
           <li>Guardrails and escalation: selected complaint categories always routed to a person, and any report the agent could not complete was requeued to the human queue.</li>
           <li>Validated prompt changes before release by replaying a set of past tickets and running <strong>automated evals in CI</strong>.</li>
-          <li>Built a FastAPI service ingesting <strong>10k+ supplier invoices a month</strong> (KSeF XML, ~400 suppliers) with a three-pass matcher for the long tail: SQL on EAN and alias tables, hybrid RAG over Qdrant (dense + BM25 fused by reciprocal rank fusion), then Claude as judge — <strong>over 90% of lines settled without a person</strong>.</li>
-          <li>Designed reusable agent "skills" that execute end-to-end tasks — including one driving a live Selenium browser for autonomous website integrations and scraping.</li>
+          <li>Built a FastAPI service that pulls <strong>10k+ supplier invoices a month</strong> from KSeF (~400 suppliers), downloads or renders each invoice PDF for the systems that display it, and matches lines to catalogue products when the seller or product code is not on file: exact SQL lookups, hybrid search over Qdrant (dense vectors plus BM25 keyword scores), then an LLM (OpenAI API) choosing among the candidates — <strong>over 90% of those lines settle without a person</strong>.</li>
+          <li>Designed reusable agent skills, including a self-healing one: when a site change broke a Selenium bot, an agent crawled the page, found the broken selectors, wrote the fix and opened a merge request for review.</li>
           <li>Shipped the FastAPI/React platform where ~10 senior operations staff configure and monitor <strong>300+ production bots</strong>: forms generated from each bot's config schema, run status, retries and success rate, LDAP login with role-based access, secrets in Vault, every change audited.</li>
           <li>Built a PDF-to-structured-data pipeline (OpenCV/PIL preprocessing + OCR) extracting shipment data from vector-rendered carrier delivery letters with no embedded text layer, replacing a manual data-entry step.</li>
         </ul>
@@ -835,17 +835,17 @@ section { margin-bottom: 72px; }
           </div>
         </div>
         <ul class="exp-bullets">
-          <li>Built and maintained PySpark pipelines processing POS and receipt data for <strong>~500k SKUs per client</strong>, forecasted and ordered daily or weekly with compute and cost optimised to business needs.</li>
-          <li>Onboarded retail clients onto Occubee's AI-driven replenishment and allocation platform; one client released <strong>~PLN 4M in capital</strong> previously frozen in excess inventory while growing revenue.</li>
+          <li>Built and maintained PySpark pipelines processing POS and receipt data for <strong>~500k SKUs per large client</strong>, forecasted and ordered daily or weekly with compute and cost optimised to business needs.</li>
+          <li>Ran 3–4 client onboardings in parallel onto Occubee's replenishment and allocation platform, then mentored and code-reviewed the newer engineers who took them over; one client released <strong>~PLN 4M in capital</strong> previously frozen in excess inventory while growing revenue.</li>
           <li>Contributed to fashion-industry forecasting for leading retail brands — model-colour-size demand allocation across store networks.</li>
-          <li>Proposed and shipped new features that improved forecasting and replenishment accuracy.</li>
+          <li>Engineered features for the LightGBM demand-forecasting models and ran scheduled retraining and batch forecasting in Docker on Azure AKS.</li>
         </ul>
       </div>
 
       <div class="exp-entry">
         <div class="exp-header">
           <p class="exp-dates">May 2020 — May 2023</p>
-          <h2 class="exp-role">Python Developer <span class="company">· Freelance</span></h2>
+          <h2 class="exp-role">Python Developer <span class="company">· Freelance, part-time alongside employment</span></h2>
           <div class="exp-tags">
             <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Django</span><span class="tag">REST</span><span class="tag">Selenium</span><span class="tag">JavaScript</span>
           </div>
@@ -925,10 +925,10 @@ section { margin-bottom: 72px; }
 
         <div class="project-card">
           <p class="project-name">
-            Sentrala — system of record for a trades business
-            <span class="tag">Private · in pilot</span>
+            Office automation platform for a trades business
+            <span class="tag">Private</span>
           </p>
-          <p class="project-desc">Built solo: a Django 5.1 and PostgreSQL system of record for a small trades business, server-rendered. Four intake channels (phone, SMS, e-mail, chat) are normalised into one stream and LLM-extracted into proposals that the owner approves before anything is committed. ~80k lines of Python, 2,000+ tests, Docker on one VPS per tenant, Google OAuth and magic-link login denied by default. In pilot with one business.</p>
+          <p class="project-desc">Built solo: a Django 5.1 and PostgreSQL system of record for a small trades business, server-rendered. Four intake channels (phone, SMS, e-mail, chat) are normalised into one stream and LLM-extracted into proposals that the owner approves before anything is committed. ~80k lines of Python, 2,000+ tests, Docker on one VPS per tenant, Google OAuth and magic-link login denied by default.</p>
           <figure class="project-diagram" aria-label="Inquiry to quote workflow with owner approval">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 108" role="img" aria-hidden="true">
               <text x="160" y="11" text-anchor="middle" class="d-badge">DJANGO · LLM EXTRACTION BEHIND OWNER APPROVAL</text>
@@ -1149,7 +1149,7 @@ section { margin-bottom: 72px; }
         <div class="skill-group">
           <span class="skill-group-label">Data Stack</span>
           <div class="skill-tags">
-            <span class="tag">dbt</span><span class="tag">Apache Airflow</span><span class="tag">PySpark</span><span class="tag">ETL / ELT</span><span class="tag">Data warehousing</span><span class="tag">PostgreSQL</span><span class="tag">Kafka</span><span class="tag">Data quality</span>
+            <span class="tag">dbt</span><span class="tag">Apache Airflow</span><span class="tag">PySpark</span><span class="tag">ETL / ELT</span><span class="tag">Data warehousing</span><span class="tag">PostgreSQL</span><span class="tag">Data quality</span>
           </div>
         </div>
         <div class="skill-group">
